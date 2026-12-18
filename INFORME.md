@@ -1,0 +1,24 @@
+# Informe técnico · Jardín de Sara
+
+El proyecto parte del jardín original y conserva su motor Three.js r128, controles, iluminación, estanque, puente y audio ambiental. La compilación anterior se reprodujo antes de modificar una copia separada. Los dos originales permanecen intactos.
+
+| Área | Hallazgo y modificación | Comprobación |
+| --- | --- | --- |
+| 1. Flores | El intervalo inicial cubría cerca del 19 % de la curva. Se generaron 3.270 instancias de cuatro geometrías, agrupadas por sector, con semilla fija y descarte por distancia. Se reservó espacio para el cruce y la escena. | Muestreo de 640 posiciones con flores en 40 de 40 sectores. Vistas vuelta0 a vuelta3 y cometa-puente. |
+| 2. Túnel | Conserva arcos y guías de la glicina. Se cambió la paleta, el volumen de los racimos y su capacidad para llegar al último arco, con luces cálidas alternas. | Entrada, centro y salida a la altura del jugador. |
+| 3. Encuentros | La edición anterior solo tenía dos anfitriones. Se añadieron 22 caminantes, algunos en pareja. Siguen trayectos laterales, con fases, balanceo, pausas, atención y separación básica. | Paseo, centro, cometa-puente. La evitación usa distancias locales y carriles, sin navegación autónoma compleja. |
+| 4. Cometas | La estrella original podía quedar fuera de vista. Se añadieron cruces con núcleo y cola, orientados al encuadre inicial y luego independientes de la cámara. | Cometa y cometa-puente. Mirar en otra dirección durante el cruce puede ocultarlo. |
+| 5. Personajes | La cabeza y el cuerpo anteriores se solapaban. Una malla continua con máscara de plumaje, aletas, párpados simulados por escala, pico y patas articuladas reemplaza las piezas principales. | Modelo0 a modelo3 son pruebas de estudio previas a distribuirlos. Paseo y fuegos muestran el resultado en escena. |
+| 6. Puente | Se sustituyó la vuelta cerrada por puntos de paso, unión progresiva al ramal y aproximación. Se corrigió el umbral que podía dejar fuera al caminante manual. | Llegada guiada, pausa, marcha manual simulada, reanudación, regreso, cruce e isla. La guía volvió desde la isla con el regalo abierto. |
+| 7. Fuegos | Los trazos planos se sustituyeron por partículas en el espacio 3D con profundidad, ascenso y seis explosiones escalonadas. El confeti sale de la caja. | Fuegos a unos 1,79 s en móvil vertical y horizontal y escritorio. La variante reducida conserva una composición fija. |
+| 8. Tarjeta | El panel independiente se retiró. Se estudiaron el HTML y el paquete de Signable E-Card, en particular la rotación de las bisagras y la expansión en profundidad de las capas de Birthday. Se reconstruyó ese mecanismo en r128 con tapa, salto, portada, pliegue, adornos y página impresa. | Portada, pliegue, tarjeta y lectura. Se desactivó el resplandor junto al papel porque saturaba las letras. Se conserva literalmente una sola felicitación. |
+
+La segunda tarjeta aportó el principio mecánico del teatro de papel. La nueva geometría y el arte son propios. El paquete app.js, su segundo motor, sus diseños originales y las funciones de firmas y usuarios de Claude no se ejecutan en la web entregada.
+
+## Alcance de las pruebas
+
+- Chrome sin ventana en Windows. Se probaron vistas de 360 × 740, 390 × 844, 844 × 390 y 1280 × 760. La web sin instrumentar arrancó desde /sara/index.html en un servidor local. Se observaron unos 43 fotogramas por segundo durante una muestra inicial de 120 cuadros en escritorio. Es una medición local breve.
+- Para repetir posiciones y capturar fases se usó una copia de prueba en memoria con pasos de simulación de 50 ms, avance del reloj de apertura y omisión de renders intermedios. La marcha manual se simuló aplicando avance y orientación al controlador sin activar la guía. La comprobación de toda la circunferencia utilizó muestras de la curva. Las capturas de modelo y algunas de entorno corresponden a fases de preparación.
+- Se comprobó la transición desde exploración hasta finalizado, la salida libre, el reingreso sin reiniciar el reloj, la recarga en la misma pestaña y el reinicio voluntario. La recarga de una apertura ya iniciada recupera la tarjeta desplegada. Se validó el contexto de audio activo tras la interacción y el cambio de silencio. La melodía se sintetiza en una sola llamada de apertura. No se evaluó el audio con altavoces físicos.
+- La simulación de pérdida del contexto y la de WebGL ausente mostraron la felicitación. El error de inicialización de Three.js al bloquear expresamente WebGL es esperado. No se observaron excepciones en las pruebas normales finales.
+- No se realizaron pruebas físicas de Android, iPhone, Safari o WhatsApp. Siguen pendientes la fluidez real, la respuesta multitáctil y la escucha en esos dispositivos. No se ha publicado el sitio ni probado un dominio público. El guardado depende de la disponibilidad de sessionStorage.

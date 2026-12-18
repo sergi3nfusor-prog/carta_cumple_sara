@@ -1,0 +1,8 @@
+<section id="party" class="hide">
+<button id="open">Abrir mi regalo</button>
+<article id="note" class="hide" aria-live="polite">
+<h2>¡Feliz cumpleaños, Sara!</h2>
+<p>Que este año te traiga grandes alegrías, nuevas aventuras y muchos sueños cumplidos. Que nunca te falten motivos para sonreír ni gente con quien celebrar. ¡Disfruta mucho tu día!</p>
+<button id="zoom">Ampliar</button> <button id="back">Seguir en el jardín</button></article></section>
+<button id="again" class="hide">Repetir desde el inicio</button>
+<button id="volume" class="hide" aria-label="Silenciar">Sonido sí</button>
